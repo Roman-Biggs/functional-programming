@@ -1,7 +1,9 @@
 package runner
 
-import runner.bots.{CyberBot, RandomBot, ReflexBot, GreedyBot, StrategicBot, MajorityBot}
-import runner.custom.bots.{Stage1ReflexBot}
+import runner.bots.{CyberBot, GreedyBot, MajorityBot, RandomBot, ReflexBot, StrategicBot}
+import runner.custom.bots.Stage1ReflexBot
+import runner.custom.bots.stage2.Stage2MajorityBot
+
 import java.io.File
 
 object Main:
@@ -28,6 +30,7 @@ object Main:
       case Some("majority") | Some("ensemble") => new MajorityBot(seed)
       // Бот на первом этапе проекта (базовый автопилот)
       case Some("stage1reflex") => new Stage1ReflexBot(seed + 202L)
+      case Some("stage2majority") => new Stage2MajorityBot(seed)
       case _                 => new MajorityBot(seed)
 
     val accel = params.contains("accel") || params.get("accel").contains("true")
